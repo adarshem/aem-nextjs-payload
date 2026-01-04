@@ -3,6 +3,9 @@ import { getPayloadHMR } from '@payloadcms/next/utilities'
 import { getClientSideURL } from '@/utilities/getURL'
 import ImageWrapper from '@/app/components/ImageWrapper'
 
+// Enable ISR with revalidation every 60 seconds
+export const revalidate = 60
+
 export default async function HomePage(): Promise<React.JSX.Element> {
   const payload = await getPayloadHMR({
     config: configPromise,
